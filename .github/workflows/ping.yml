@@ -1,0 +1,13 @@
+name: Keep Repl Alive
+on:
+  schedule:
+    - cron: '*/5 * * * *'  # A cada 5 minutos
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Repl
+        run: |
+          curl -f https://ef35bcb8-93a2-4999-a3b6-ee2fde3f6e0b-00-c2kcd9c60h3i.spock.replit.dev/health || exit 1
